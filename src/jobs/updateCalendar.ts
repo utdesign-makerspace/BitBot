@@ -13,6 +13,10 @@ module.exports = {
 			return;
 		}
 		console.log(`- Updating calendar for ${guild.name}... -`);
-		await calendar.updateDiscordEvents(guild);
+		try {
+			await calendar.updateDiscordEvents(guild);
+		} catch (err) {
+			console.error('Calendar sync failed:', err);
+		}
 	}
 };
